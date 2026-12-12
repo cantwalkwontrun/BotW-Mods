@@ -32,7 +32,7 @@ Durability targets 25 bows, 41 two-handed swords, 33 shields, 38 spears and 50 s
 ## Install and remove
 
 - **Emulator** — Open the game's mod directory and extract each selected ZIP there. The resulting layout should be `<mod name>/romfs/Actor/Pack` or `<mod name>/exefs/1.9.0.pchtxt`. Enable the selected mods, then restart the game. Remove the old durability folder before switching actor selections so optional files cannot linger.
-- **Atmosphère, durability only** — Append `--atmosphere` to the durability command. The ZIP contains `atmosphere/contents/01007EF00011E000/romfs/Actor/Pack`. Back up existing overrides before merging at the SD card root. For removal, use the ZIP file list to remove only the added files and restore any replaced overrides.
+- **Atmosphère, durability only** — Append `--atmosphere` to the durability command. The ZIP contains `atmosphere/contents/01007EF00011E000/romfs/Actor/Pack`. Back up existing overrides before merging at the SD card root. Keep the installed ZIP or its file list before rebuilding with `--replace`. When switching actor selections or uninstalling, use the previous list to remove only files still belonging to that installation and restore any overrides you backed up. Then extract the new ZIP if upgrading. Extracting a smaller selection over a larger one leaves omitted actors active.
 - Disable emulator mods in the game's properties or remove their individual folders. No custom emulator build is required.
 
 ## Verification and Windows packaging

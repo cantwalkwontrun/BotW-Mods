@@ -12,6 +12,8 @@ BUILD = "CD57B23FA4BBAD65803D9788C01821EE"
 
 def resolution(render_width):
     """Encode the two docked presets as little-endian AArch64 move-wide instructions."""
+    if render_width not in (1920, 2560):
+        raise ValueError("Render width must be 1920 or 2560")
     width, height = 2560, 1440
     mov_w, mov_x, keep_x = 0x52800000, 0xD2800000, 0xF2800000
     writes = {}
@@ -78,7 +80,7 @@ def write_zip(destination, entries, replace):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("mod", choices=("durability", "native", "split"))
     parser.add_argument("--input", type=Path, help="Stock Actor/Pack or RomFS folder")
     parser.add_argument("--wolf-link", action="store_true")
